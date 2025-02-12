@@ -21,4 +21,13 @@ public class SocketMaster {
 	{
 		this.writer.println(message);
 	}
+	public void close() {
+		try {
+			this.reader.close();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		this.writer.close();
+	}
 }
