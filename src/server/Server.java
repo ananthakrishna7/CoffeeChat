@@ -54,9 +54,10 @@ public class Server {
 		try {
 			Socket clientSocket = serverSocket.accept();
 //			System.out.println(clientSocket == null);
-			if (this.validateUser(clientSocket))
+			String uname = this.validateUser(clientSocket);
+			if ( uname != null)
 			{
-			User user = new User(clientSocket);
+			User user = new User(clientSocket, uname);
 			user.start();
 			}
 			else {
@@ -69,10 +70,10 @@ public class Server {
 		
 	}
 	// TODO test and correct this function
-	private boolean validateUser(Socket sock) throws IOException {
+	private String validateUser(Socket sock) throws IOException {
 		SocketMaster clientio = new SocketMaster(sock);
 		String validation = clientio.read();
-		if (validation == null)return false;
+		if (validation == null)return null;
 		// message format --> {TYPE}::{FIELD}:{name};\n<--newline terminator
 		// AUTH::USER:username;PASS:password\n --> OKAY LET US AGREE AUTH MSG ALWAYS HAS USER;PASS FORMAT
 		// TODO encryption
@@ -81,7 +82,7 @@ public class Server {
 			System.out.print(type);
 			System.out.println("validation::REJECTED");
 			clientio.write("REJECTED");
-			return false;
+			return null;
 		}
 		String message = validation.split("::")[1];
 		String[] fields = message.split(";");
@@ -103,17 +104,17 @@ public class Server {
 			{
 				clientio.write("RAUTH::false"); // reply for auth
 				clientio.close();
-				return false;
+				return null;
 			}
 			clientio.write("RAUTH::true");
-			return true;
+			return u;
 		}
 		filer.close();
 		clientio.write("RAUTH::false"); // reply for auth
 
 		System.out.println("REJECTED outside if blocks");
 
-		return false;
+		return null;
 	}
 	
 	private void close() {

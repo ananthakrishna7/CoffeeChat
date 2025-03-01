@@ -1,6 +1,5 @@
 package server;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
@@ -9,20 +8,19 @@ import java.net.Socket;
 import utils.SocketMaster;
 
 public class User extends Thread{
-	static private int id=0;
-	static void setID() {id++;}
+//	static private int id=0;
+//	static void setID() {id++;}
 	private Socket sock;
 	private SocketMaster sockio;
-	public User(Socket sock)
+	public User(Socket sock, String name)
 	{
-		setID();
-		System.out.printf("User %d is here.\n", id);
+//		setID();
+		System.out.printf("User %s is here.\n", name); // TODO replicated usernames/user logins not handled yet
 		this.sock = sock;
 		
 		try {
 			this.sockio = new SocketMaster(sock);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		
