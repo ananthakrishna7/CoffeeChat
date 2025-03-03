@@ -66,17 +66,29 @@ public class User extends Thread {
 	{
 		try {
 			String val = this.sockio.read();
+			if (val == null)
+				{
+				this.sockio.write("RCHAT::false");
+				continue;
+				}
 			String[] ps = val.split("::");
 			if (ps[0].equals("CHAT")) {
 				chat = ps[1];
 				File file = new File("chats.data");
 				Scanner filer = new Scanner(file);
 				String rec = "";
+				boolean exists = false;
 				while(filer.hasNext()) {
 					rec = filer.nextLine();
 					if (chat.equals(rec)) {
-						
+						exists = true;
+						break;
 					}
+				}
+				if (!exists)
+				{
+					chat = "";
+					this.sockio.write("RCHAT::false");
 				}
 			}
 		} catch (IOException e) {
@@ -84,11 +96,17 @@ public class User extends Thread {
 			e.printStackTrace();
 		}
 	}
+	try {
+		this.sockio.write("RAUTH::true");
+	} catch (IOException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
     while (true) {
 		try {
 			String message = this.sockio.read();
 			String[] parts = message.split("::");
-			File file = new File("dummy1.chat");
+			File file = new File(chat); // selected chat is loaded.
 			try {
 				file.createNewFile();
 			} catch (IOException e) {
