@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 /bin/
+<<<<<<< HEAD
 =======
 # Created by https://www.toptal.com/developers/gitignore/api/node,react
 # Edit at https://www.toptal.com/developers/gitignore?templates=node,react
@@ -159,3 +160,5 @@ sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/node,react
 >>>>>>> acdf2e2b549f81787df74fefb060cd43a8f6728f
+=======
+>>>>>>> f4c61290c3f809e43ccb0c96778a7cfe63e604f7
