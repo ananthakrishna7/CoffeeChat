@@ -12,9 +12,11 @@ public class User extends Thread{
 //	static void setID() {id++;}
 	private Socket sock;
 	private SocketMaster sockio;
+	private String name;
 	public User(Socket sock, String name)
 	{
 //		setID();
+		this.name = name;
 		System.out.printf("User %s is here.\n", name); // TODO replicated usernames/user logins not handled yet
 		this.sock = sock;
 		
@@ -43,5 +45,17 @@ public class User extends Thread{
 			e.printStackTrace();
 		}
 		} while(message != null);
+	}
+	
+	public void checkNewMessage()
+	{
+		// using trylock() before this.
+		// TODO check for new message on file. If exists, send something back
+	}
+	
+	public void mainLoop()
+	{
+		// TODO keep receiving messages from actual user
+		// TODO make this the main running loop in User threads
 	}
 }
