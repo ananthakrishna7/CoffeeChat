@@ -9,6 +9,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
+import java.util.Scanner;
 
 import utils.SocketMaster;
 
@@ -59,6 +60,30 @@ public class User extends Thread {
   }
 
   public void mainLoop() {
+	// chat selection
+	String chat = "";
+	while(chat.isBlank())
+	{
+		try {
+			String val = this.sockio.read();
+			String[] ps = val.split("::");
+			if (ps[0].equals("CHAT")) {
+				chat = ps[1];
+				File file = new File("chats.data");
+				Scanner filer = new Scanner(file);
+				String rec = "";
+				while(filer.hasNext()) {
+					rec = filer.nextLine();
+					if (chat.equals(rec)) {
+						
+					}
+				}
+			}
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
     while (true) {
 		try {
 			String message = this.sockio.read();
