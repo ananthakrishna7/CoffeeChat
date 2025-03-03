@@ -15,7 +15,7 @@ public class Main {
 	 */
 	public static void main(String[] args) {
 		
-		Server server = new Server(8086);
+		Server server = new Server(8085);
 		server.start();
 		server.stop();
 
