@@ -9,6 +9,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import utils.SocketMaster;
@@ -95,7 +96,7 @@ public class User extends Thread {
 			}
 		}
 		try {
-			this.sockio.write("RAUTH::true");
+			this.sockio.write("RCHAT::true");
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -120,6 +121,7 @@ public class User extends Thread {
 					FileLock lock = chw.lock();
 					fsw.write((this.name + ": " + parts[1] + "\n").getBytes());
 					lock.release();
+					this.sockio.write("RMSG::Done");
 
 				} else if (parts[0].equals("EXIT")) {
 					System.out.println(this.name + " is exiting...");
@@ -129,13 +131,23 @@ public class User extends Thread {
 					break;
 
 				} else if (parts[0].equals("GET")) {
+					ArrayList<String> lines = new ArrayList<String>();
 					File reading = new File(chat);
 					Scanner redd = new Scanner(reading);
 					while (redd.hasNext()) {
-						this.sockio.write(redd.nextLine());
+						lines.add(redd.nextLine());
 					}
-					this.sockio.write("DONE::GOT Request");
-					redd.close();
+					if (parts.length == 1) {
+
+						for (String string : lines) {
+							this.sockio.write(string);
+						}
+						this.sockio.write("DONE::GOT Request");
+						// redd.close();
+					} else if (parts.length == 2) {
+						String messages = parts[1];
+						int no = Integer.parseInt(messages);
+					}
 				} else {
 					sockio.write("ERR::Not Understood");
 				}

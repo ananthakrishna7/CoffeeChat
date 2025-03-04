@@ -7,7 +7,7 @@ public class ClientRunner {
 		Client client = new Client(8085, "jon", "deer");
 		client.login();
 		client.chatSelect("chat1.chat");
-		client.sendMessage("Heloo");
+		client.sendMessage("Test  2");
 		client.recvAll();
 	}
 

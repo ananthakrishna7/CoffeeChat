@@ -106,7 +106,7 @@ public class Server {
 		clientio.write("RAUTH::false"); // reply for auth
 
 		System.out.println("REJECTED outside if blocks");
-
+		filer.close();
 		return null;
 	}
 

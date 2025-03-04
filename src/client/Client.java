@@ -59,6 +59,7 @@ public class Client {
 	}
 
 	public void recvAll() {
+		// System.out.println("HELLO from recvAll()");
 		write("GET::");
 		String response = read();
 		while (!response.equals("DONE::GOT Request")) {
