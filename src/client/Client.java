@@ -12,7 +12,7 @@ public class Client {
 	private Socket sock;
 	private SocketMaster sockio;
 
-	Client(int uid, int sockno, String name, String password) {
+	Client(int sockno, String name, String password) {
 		this.name = name;
 		this.password = password;
 		try {
