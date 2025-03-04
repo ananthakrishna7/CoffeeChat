@@ -58,8 +58,17 @@ public class Client {
 		}
 	}
 
+	public void recv(String msgs) {
+		write("GET::" + msgs);
+		String response = read();
+		while (!response.equals("DONE::GOT Request")) {
+			System.out.println(response);
+			response = read();
+		}
+		// System.out.println("All messages received.");
+	}
+
 	public void recvAll() {
-		// System.out.println("HELLO from recvAll()");
 		write("GET::");
 		String response = read();
 		while (!response.equals("DONE::GOT Request")) {
@@ -71,6 +80,7 @@ public class Client {
 
 	public void logout() { // needs testing
 		write("EXIT::");
+		this.sockio.close();
 	}
 
 	public boolean login() {
