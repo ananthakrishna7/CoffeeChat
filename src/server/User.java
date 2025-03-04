@@ -104,6 +104,9 @@ public class User extends Thread {
 		while (true) {
 			try {
 				String message = this.sockio.read();
+				if (message == null) {
+					break;
+				}
 				String[] parts = message.split("::");
 				File file = new File(chat); // selected chat is loaded.
 				try {
@@ -147,6 +150,10 @@ public class User extends Thread {
 					} else if (parts.length == 2) {
 						String messages = parts[1];
 						int no = Integer.parseInt(messages);
+						for (int i = lines.size() - no; i < lines.size(); i++) {
+							this.sockio.write(lines.get(i));
+						}
+						this.sockio.write("DONE::GOT Request");
 					}
 				} else {
 					sockio.write("ERR::Not Understood");
